@@ -1,0 +1,123 @@
+{% extends 'weather/index.html' %} 
+
+{% load my_filters %}
+
+{% block title %}
+<title>Weather info</title>
+{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+  <div class="row g-4">
+    <div class="col-12">
+      <div class="card shadow-sm">
+        <div class="card-body d-flex align-items-center">
+          <img
+            src="https://openweathermap.org/img/wn/{{ weather.icon }}@2x.png"
+            alt="Weather icon"
+            width="72"
+            height="72"
+            class="me-3"
+          />
+          <div>
+            <h4 class="card-title mb-1">{{ weather.city }}</h4>
+            <p class="card-text text-muted mb-0">
+              {{ weather.weather }} — {{ weather.weather_description }}
+            </p>
+          </div>
+          <div class="ms-auto text-end">
+            <div class="display-6 fw-bold">
+                {% if weather %}
+                    {{ weather.temperature }}°C
+                {% else %}
+                    <p>Weather data not available.</p>
+                {% endif %}
+            </div>
+            <small class="text-muted">
+              Feels like {{ weather.feels_like }}°C
+            </small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-header">Main parameters</div>
+        <div class="card-body">
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item">Min temp: {{ weather.temp_min }}°C</li>
+            <li class="list-group-item">Max temp: {{ weather.temp_max }}°C</li>
+            <li class="list-group-item">
+              Pressure: {{ weather.pressure }} hPa
+            </li>
+            <li class="list-group-item">Humidity: {{ weather.humidity }}%</li>
+            <li class="list-group-item">
+                {% if weather and weather.visibility %}
+                    Visibility: {{ weather.visibility }} m
+                {% else %}
+                    Visibility: N/A
+                {% endif %}
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-header">Wind &amp; Rain</div>
+        <div class="card-body">
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+                Wind: {{ weather.wind|get_item:"speed" }} m/s, {{ weather.wind|get_item:"deg" }}°
+            </li>
+            <li class="list-group-item">
+              Rain (1h): {{ weather.rain | get_item:"1h" }} mm
+            </li>
+            <li class="list-group-item">
+              Clouds: {{ weather.clouds | get_item:"all" }}%
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12">
+      <div class="card shadow-sm">
+        <div class="card-header">Extra</div>
+        <div class="card-body row text-center">
+          <div class="col">
+            <strong>Sunrise</strong><br />
+            {% if weather.sunrise %}
+                {{ weather.sunrise|date:"H:i:s" }}
+            {% else %}
+                —
+            {% endif %}
+          </div>
+          <div class="col">
+            <strong>Sunset</strong><br />
+            {% if weather.sunset %}
+                {{ weather.sunset|date:"H:i:s" }}
+            {% else %}
+                —
+            {% endif %}
+          </div>
+          <div class="col">
+            <strong>Updated</strong><br />
+            {% if weather.time %}
+                {{ weather.time|date:"H:i:s" }}
+            {% else %}
+                —
+            {% endif %}
+          </div>
+          <div class="col">
+            <strong>Coords</strong><br />
+            {{ weather.latitude }}, {{ weather.longitude }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
