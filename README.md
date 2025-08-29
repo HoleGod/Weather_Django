@@ -34,16 +34,11 @@ GRANT ALL PRIVILEGES ON DATABASE weather_db TO weather_user;</code></pre>
 </ol>
 <p>After this, configure your database credentials in <code>.env</code> and then run migrations as described in the Setup section.</p>
 
-<h3>Create a virtual environment(optional) and install dependencies:</h3>
-<pre><code>python -m venv venv
-# Linux/Mac
-source venv/bin/activate
-# Windows
-venv\Scripts\activate
-pip install -r requirements.txt
+<h2>Clone the repository</h2>
+<pre><code>git clone https://github.com/HoleGod/weather-django.git
 </code></pre>
 
-<h3>Create a <code>.env</code> file:</h3>
+<h3>Create a <code>.env</code> file in root folder then go to <code>cd weather-django</code>:</h3>
 <pre><code>DB_NAME="YOUR_DB_NAME"
 DB_USER="YOUR_DB_USER"
 DB_PASSWORD="YOUR_DB_PASSWORD"
@@ -53,6 +48,14 @@ SECRET_KEY='YOUR_DJANGO_SECRET_KEY'
 WEATHER_API_KEY='YOUR_API_KEY'
 </code></pre>
 <p><em>Note:</em> Obtain your API key from <a href="https://openweathermap.org/api">OpenWeatherAPI</a>.</p>
+<h3>Create a virtual environment(optional) and install dependencies:</h3>
+<pre><code>python -m venv venv
+# Linux/Mac
+source venv/bin/activate
+# Windows
+venv\Scripts\activate
+pip install -r requirements.txt
+</code></pre>
 
 <h3>Apply migrations:</h3>
 <pre><code>python manage.py makemigrations
@@ -68,6 +71,12 @@ python manage.py migrate
 <pre><code>python manage.py test
 </code></pre>
 
+<hr>
+
+<h3>Creating superuser to access admin panel</h3>
+<pre> 
+<code>python(or python3) manage.py superuser</code>
+</pre>
 <hr>
 
 <h2>Routes Overview</h2>
